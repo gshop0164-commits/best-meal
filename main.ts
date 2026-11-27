@@ -1,0 +1,14 @@
+// The Best Meal You Ever Had — entry program.
+// A single sentence about the best meal ever had, written to /output/entry.txt.
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const sentence = [
+  "The best meal I ever had was soto ayam at 2 a.m. in Jakarta,",
+  "eaten off a plastic stool while the steam fogged my glasses",
+  "and the vendor ladled broth like he had done it a thousand nights before.",
+].join(" ");
+
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", sentence, "utf8");
+console.log(sentence);
+console.log("chars:", [...sentence].length);
